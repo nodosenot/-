@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>口播剪辑 1.1</title><link rel="stylesheet" href="/desk.css"></head>
+<body><header><div class="brand"><i>▶</i>口播剪辑 <em>1.1</em></div><strong id="title"></strong><div class="grow"></div><a id="previous" target="_blank" rel="noopener" hidden></a><button id="handoff" disabled>导出选句时间线</button><button id="generalOpen" disabled>总体意见</button></header>
+<dialog id="exchangeDialog">
+ <h2>导出选句时间线</h2>
+ <p>使用当前口播顺序和字幕，另存到项目下的「选句交接」目录。完整预剪的补画面和特效需单独交接。</p>
+ <p>XML 引用原片。独立片段会转码，耗时和磁盘用量较大。两种方式均附剪辑表、可用字幕和已导出的匹配分轨。</p>
+ <div class="line"><button id="xmlOut" class="primary">达芬奇 / PR · 原片 XML</button><button id="clipOut">剪映 · 独立 MP4</button><button id="closeOut">关闭</button></div>
+ <p id="exchangeResult" role="status"></p>
+</dialog>
+<dialog id="generalDialog" aria-labelledby="generalHeading">
+ <div class="line"><h2 id="generalHeading">总体意见</h2><span class="grow"></span><button id="generalClose">关闭</button></div>
+ <p id="generalContext"></p>
+ <label for="generalText">写下对全片的想法，无需选择时间点。</label>
+ <textarea id="generalText" rows="5" maxlength="6000" placeholder="例如，希望制作过程多一些，整体节奏再舒缓一点。"></textarea>
+ <div class="line"><small id="generalMessage" role="status"></small><span class="grow"></span><button id="cancelEdit" hidden>取消编辑</button><button class="primary" id="generalSave">保存总体意见</button></div>
+ <p>意见保存在本机。审完后在对话里说「按审片意见修改」，我会一起查看总体意见和镜头意见。</p>
+ <div id="generalList"></div>
+</dialog>
+<nav><button id="s1">01　原片审稿</button><button id="s2">02　纯口播</button><button id="s3">03　配乐试听</button><button id="s4" disabled>04　完整预剪</button><span class="grow"></span><small id="status" role="status">正在读取…</small></nav>
+<main><section class="left">
+<div class="screen"><video controls playsinline preload="auto" id="film"></video></div>
+<div class="line"><b id="camera"></b><span class="grow"></span><button id="alt">看 B 机位</button><button id="repeat">↺　重听</button></div>
+<div class="detail"><div id="source"></div><div id="subBox" hidden><div class="line"><b>普通话播出字幕</b><small>点时间回听 · 清空可隐藏</small></div><div id="cueInputs"></div></div><div id="quote"></div><div class="line" id="variants"></div>
+<label for="memo" id="label">本句意见</label><textarea rows="2" maxlength="3000" id="memo" placeholder="例如，保留掰开时的脆响，下一句换成第二条。"></textarea><div class="line"><span id="memoTip">意见随编号保存在本机</span><span class="grow"></span><button id="save">保存意见</button></div></div>
+</section>
+<section class="right" id="editor">
+<div class="line modes" id="modes"><button>精简版</button><button>完整版</button><button>自由编排</button><span class="grow"></span><button id="undo">撤销</button></div>
+<div class="line tabs"><button id="selected">当前顺序</button><button id="all">原片时间码</button><span class="grow"></span><a id="srt" href="/order.srt" download="当前选句-普通话.srt" hidden>普通话 SRT ↓</a><a id="csv" download>下载表格 ↓</a></div>
+<div class="line filters"><input id="search" type="search" placeholder="搜索字幕、原话、主题、编号"><select id="kind"><option value="">全部分类</option></select></div>
+<div class="list" id="list"></div>
+<div class="foot"><div><small id="count"></small><div id="total"></div></div><span class="grow"></span><button id="go" class="primary">确认选句，生成纯口播</button></div>
+</section>
+<section class="right other" hidden id="review">
+<h2>纯口播审片</h2><p>只听原声，检查句首句尾、衔接和停顿。点左侧意见框会锁定当前时间。</p>
+<div class="line"><a class="subDown" href="/order.srt" download="纯口播.srt" hidden>普通话字幕 ↓</a><a href="/rough" download="纯口播.mp4">下载纯口播 ↓</a><a href="/map.csv" download="原片对应.csv">下载时码对应表 ↓</a></div>
+<h3>按句跳转</h3><div id="jump"></div><h3>本版意见</h3><div id="comments"></div>
+<div class="foot"><button id="revisit">返回审稿</button><span class="grow"></span><button class="primary" id="approve">确认纯口播，进入配乐</button></div>
+</section>
+<section class="right other" hidden id="music">
+<div class="line"><h2>配乐试听</h2><div class="grow"></div><button id="import">＋ 导入本地音乐</button><input hidden id="file" type="file" accept=".wav,.mp3,.m4a,.flac,.ogg,.aac,.aif,.aiff"></div>
+<p>这里试听的是口播混音。菜品穿插和包装请看「04 完整预剪」。音乐过短会交叉循环。调整滑杆后点「随画试听」更新混音。</p>
+<div class="line" id="tracks"></div>
+<div class="line"><button id="solo">只听音乐</button><button id="original">原声对比</button><button id="back">撤销试听</button></div>
+<div id="levels"></div><div class="line" id="options"></div>
+<a class="subDown" href="/order.srt" download="带配乐口播.srt" hidden>下载当前普通话字幕 ↓</a><p id="about"></p><p id="approved"></p><div id="musicNotes"></div>
+<div class="foot"><button id="preview">随画试听</button><span class="grow"></span><button id="export" class="primary">确认配乐并导出口播</button></div></section>
+<section class="right" id="finished" hidden>
+<div class="line topFilm"><h2>完整预剪</h2><small id="stats"></small><div class="grow"></div><button id="startMovie" class="primary">▶ 播放</button></div>
+<div class="line topFilm links"><a href="/picture.mp4" id="getMovie" download>下载成片 ↓</a><a href="/picture.srt" id="getSubs" download>普通话字幕 ↓</a><a href="/picture.csv" id="getCuts" download>分镜表 ↓</a></div>
+<div class="line topFilm"><button id="allShots" class="on">全部镜头</button><button id="foodShots">只看菜品</button><button id="changesOnly" hidden>本次修改</button><button id="shotNotes">镜头意见</button></div>
+<div id="shots"></div><div id="endNotes" hidden></div>
+</section></main><div hidden id="notice" role="alert"></div>
+<script src="/desk.js"></script></body></html>

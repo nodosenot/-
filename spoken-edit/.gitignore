@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+project.json
+审稿记录.json
+*.wav
+*.mov
+*.mp4
+*.srt

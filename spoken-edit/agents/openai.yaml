@@ -1,0 +1,4 @@
+interface:
+  display_name: "口播剪辑 1.1"
+  short_description: "口播选句、改字幕和审片，支持达芬奇、剪映与 PR 之间的素材交接和修订回传"
+  default_prompt: "用 $spoken-edit 把当前选句交给达芬奇、剪映或 PR 继续剪，保留字幕和可用的分轨。"
